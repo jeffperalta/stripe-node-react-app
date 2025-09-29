@@ -6,7 +6,7 @@ const Stripe = require('stripe');
 const app = express();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
-app.use(cors());
+app.use(cors({ origin: process.env.STRIPE_CALLBACK_URL }))
 
 const webhookPath = '/api/stripe/webhook';
 app.post(
